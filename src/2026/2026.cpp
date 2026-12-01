@@ -10,7 +10,7 @@ namespace AoC2026
 		{
 		case 1: Day1().Execute(); break;
 		default:
-			std::cerr << "Invalid day: " << n << std::endl;
+			std::cerr << "Unimplemented day: " << n << std::endl;
 			return;
 		}
 	}

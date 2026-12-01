@@ -15,11 +15,11 @@ namespace AoC2026
 		size_t Part1Impl(std::ifstream& data)
 		{
 			//char c;
-			//while (data.good())
+			//while ((data >> c).good())
 			//{
-			//	data >> c;
 			//	// work
 			//}
+
 			return 1;
 		}
 
