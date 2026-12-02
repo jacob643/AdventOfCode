@@ -5,7 +5,7 @@
 struct BaseDay
 {
 public:
-	BaseDay(int year, int dayNumber, size_t testExpectedPart1, size_t testExpectedPart2)
+	BaseDay(int year, int dayNumber, std::optional<size_t> testExpectedPart1, std::optional<size_t> testExpectedPart2)
 		: year(year)
 		, dayNumber(dayNumber)
 		, testExpectedPart1(testExpectedPart1)
@@ -31,8 +31,8 @@ public:
 private:
 	const int year;
 	const int dayNumber;
-	const size_t testExpectedPart1 = 0;
-	const size_t testExpectedPart2 = 0;
+	const std::optional<size_t> testExpectedPart1 = 0;
+	const std::optional<size_t> testExpectedPart2 = 0;
 
 	virtual size_t Part1Impl(std::ifstream& data) = 0;
 
@@ -40,23 +40,46 @@ private:
 
 	virtual bool Test()
 	{
+		return TestPart1() && TestPart2();
+	}
+
+	virtual bool TestPart1()
+	{
+		if (!testExpectedPart1.has_value())
+		{
+			std::cout << "part 1: skipped (no expected data)" << std::endl;
+			return true;
+		}
+
 		std::ifstream testData = GetTestInput(year, dayNumber);
 
 		testData.seekg(0);
-		size_t resultPart1;
+		size_t result;
 		TimeTest([&]() mutable
 		{
-			resultPart1 = Part1Impl(testData);
+			result = Part1Impl(testData);
 			std::cout << "part 1: ";
 		});
 
-		if (testExpectedPart1 != resultPart1)
+		if (testExpectedPart1 != result)
 		{
 			std::cerr << "part 1 test failed :(" << std::endl;
 			return false;
 		}
 
 		std::cout << "part 1 test success!" << std::endl;
+		return true;
+	}
+
+	virtual bool TestPart2()
+	{
+		if (!testExpectedPart2.has_value())
+		{
+			std::cout << "part 2: skipped (no expected data)" << std::endl;
+			return true;
+		}
+
+		std::ifstream testData = GetTestInput(year, dayNumber);
 
 		testData.seekg(0);
 		size_t resultPart2;
