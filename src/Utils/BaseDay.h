@@ -104,7 +104,6 @@ private:
 	{
 		std::ifstream data = GetInput(year, dayNumber);
 
-		data.seekg(0);
 		size_t result1;
 		TimeTest([&]() mutable
 		{
@@ -113,7 +112,7 @@ private:
 		});
 		std::cout << "part 1: " << result1 << std::endl;
 
-		data.seekg(0);
+		data = GetInput(year, dayNumber);
 		size_t result2;
 		TimeTest([&]() mutable
 		{
