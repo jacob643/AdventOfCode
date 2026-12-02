@@ -20,5 +20,5 @@ static void Day(int year, int day)
 
 int main()
 {
-	Day(2026, 1);
+	Day(2026, 2);
 }
