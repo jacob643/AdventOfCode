@@ -63,7 +63,7 @@ private:
 
 		if (testExpectedPart1 != result)
 		{
-			std::cerr << "part 1 test failed :(" << std::endl;
+			std::cerr << "part 1 test failed :( expected: " << testExpectedPart1.value() << ", result: " << result << std::endl;
 			return false;
 		}
 
@@ -82,16 +82,16 @@ private:
 		std::ifstream testData = GetTestInput(year, dayNumber);
 
 		testData.seekg(0);
-		size_t resultPart2;
+		size_t result;
 		TimeTest([&]() mutable
 		{
-			resultPart2 = Part2Impl(testData);
+			result = Part2Impl(testData);
 			std::cout << "part 2: ";
 		});
 
-		if (testExpectedPart2 != resultPart2)
+		if (testExpectedPart2 != result)
 		{
-			std::cerr << "part 2 test failed :(" << std::endl;
+			std::cerr << "part 2 test failed :( expected: " << testExpectedPart2.value() << ", result: " << result << std::endl;
 			return false;
 		}
 
