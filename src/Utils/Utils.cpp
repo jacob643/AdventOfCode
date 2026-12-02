@@ -8,8 +8,21 @@ void TimeTest(const std::function<void()>& func)
 	func();
 	auto end = high_resolution_clock::now();
 
-	auto ms = duration_cast<milliseconds>(end - start).count();
-	std::cout << ms << " ms" << std::endl;
+	auto microS = duration_cast<microseconds>(end - start).count();
+	auto milliS = duration_cast<milliseconds>(end - start).count();
+	auto sec = duration_cast<seconds>(end - start).count();
+	if (sec > 0)
+	{
+		std::cout << sec << " s" << std::endl;
+	}
+	else if (milliS > 0)
+	{
+		std::cout << milliS << " ms" << std::endl;
+	}
+	else
+	{
+		std::cout << microS << " microseconds" << std::endl;
+	}
 }
 
 std::ifstream GetInput(int year, int day)
