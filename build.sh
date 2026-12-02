@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Configure and build the project as Debug/x64 using the MSVC toolchain (same as VS).
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+BUILD_DIR="out/build/x64-Debug"
+VSWHERE="/c/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
+
+if [ ! -f "$VSWHERE" ]; then
+	echo "error: vswhere.exe not found; is Visual Studio installed?" >&2
+	exit 1
+fi
+
+VS_PATH="$("$VSWHERE" -latest -products '*' \
+	-requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 \
+	-property installationPath | tr -d '\r')"
+
+if [ -z "$VS_PATH" ]; then
+	echo "error: no Visual Studio installation with the C++ toolchain found" >&2
+	exit 1
+fi
+
+VSDEVCMD="$(cygpath -w "$VS_PATH/Common7/Tools/VsDevCmd.bat")"
+
+# cmd.exe mangles quoted arguments passed from bash, so drive the build from a
+# temporary batch file kept inside out/ (no spaces in its path).
+SCRIPT="out/build-msvc.bat"
+cat > "$SCRIPT" <<EOF
+@echo off
+call "$VSDEVCMD" -arch=x64 -host_arch=x64 >nul || exit /b 1
+cmake -S . -B $BUILD_DIR -G Ninja -DCMAKE_BUILD_TYPE=Debug || exit /b 1
+cmake --build $BUILD_DIR || exit /b 1
+EOF
+
+trap 'rm -f "$SCRIPT"' EXIT
+
+cmd.exe //c "$(cygpath -w "$PWD/$SCRIPT")"
+
+echo "Build succeeded: $BUILD_DIR/AoC.exe"
