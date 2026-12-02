@@ -4,14 +4,17 @@
 
 namespace AoC2026
 {
+	constexpr int DAY1 = 1;
+
 	struct Day1 : public BaseDay
 	{
 	public:
 		Day1()
-			: BaseDay(2026, 1, 1, 0)
+			: BaseDay(YEAR, DAY1, 186276, 0)
 		{}
 
 	private:
+
 		size_t Part1Impl(std::ifstream& data)
 		{
 			//char c;
