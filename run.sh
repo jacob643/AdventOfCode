@@ -12,6 +12,6 @@ if [ -z "$EXE" ]; then
 fi
 
 echo "Running $EXE"
-# Run from the executable's directory so relative paths like data/ resolve.
+# Run from the executable's directory; puzzle input arrives via stdin, not data/.
 cd "$(dirname "$EXE")"
 exec ./AoC.exe "$@"
