@@ -25,6 +25,13 @@ void TimeTest(const std::function<void()>& func)
 	}
 }
 
+std::istringstream GetInput()
+{
+	std::ostringstream temp;
+	temp << std::cin.rdbuf();
+	return std::istringstream(std::istringstream(temp.str()));
+}
+
 std::ifstream GetInput(int year, int day)
 {
 	std::ifstream data("data/" + std::to_string(year) + "/day" + std::to_string(day) + ".txt");

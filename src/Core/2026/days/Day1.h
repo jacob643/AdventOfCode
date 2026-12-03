@@ -1,25 +1,22 @@
 #pragma once
 
-#include "Utils/BaseDay.h"
+#include "Core/BaseDay.h"
 
-namespace AoC2026
+
+struct Day1 : public Day
 {
-	constexpr int DAY1 = 1;
+public:
+	Day1()
+		: Day(1)
+	{}
+protected:
+	void ExecutePart1();
+	void ExecutePart2();
+};
 
-	struct Day1 : public BaseDay
-	{
-	public:
-		Day1()
-			: BaseDay(YEAR, DAY1, 186276, 193050)
-		{}
-	private:
-		size_t Part1Impl(std::ifstream& data);
-		size_t Part2Impl(std::ifstream& data);
-	};
-}
-
-size_t AoC2026::Day1::Part1Impl(std::ifstream& data)
+void Day1::ExecutePart1()
 {
+	std::istringstream data = GetInput();
 	size_t max[3] = { 0, 0, 0 };
 	std::unordered_map<size_t, int> idAmount;
 	idAmount[0] = 0;
@@ -45,11 +42,12 @@ size_t AoC2026::Day1::Part1Impl(std::ifstream& data)
 		}
 	}
 
-	return max[0] * max[1] * max[2];
+	std::cout << max[0] * max[1] * max[2] << std::endl;
 }
 
-size_t AoC2026::Day1::Part2Impl(std::ifstream& data)
+void Day1::ExecutePart2()
 {
+	std::istringstream data = GetInput();
 	size_t min[3] = { 0, 0, 0 };
 	std::unordered_map<size_t, int> idAmount;
 	idAmount[0] = INT_MAX;
@@ -78,5 +76,5 @@ size_t AoC2026::Day1::Part2Impl(std::ifstream& data)
 		}
 	}
 
-	return min[0] * min[1] * min[2];
+	std::cout << min[0] * min[1] * min[2] << std::endl;
 }

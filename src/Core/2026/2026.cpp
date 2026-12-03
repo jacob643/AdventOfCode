@@ -1,0 +1,17 @@
+#include "2026.h"
+#include "Utils/Utils.h"
+#include "Core/2026/days/day1.h"
+#include "Core/2026/days/day2.h"
+
+
+void Year2026::Execute(int day, int part)
+{
+	switch (day)
+	{
+	case 1: Day1().Execute(part); break;
+	case 2: Day2().Execute(part); break;
+	default:
+		std::cerr << "Unimplemented day: " << year << " " << day << std::endl;
+		return;
+	}
+}

@@ -20,5 +20,5 @@
 #include <math.h>
 
 std::ifstream GetInput(int year, int day);
-std::ifstream GetTestInput(int year, int day);
+std::istringstream GetInput();
 void TimeTest(const std::function<void()>& func);
