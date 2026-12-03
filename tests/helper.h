@@ -20,6 +20,7 @@ void Test(std::string year, std::string day, std::string part, std::string input
 		.cin(input)
 		.run();
 
+	INFO("input:\n" << input);
 	INFO("exit code: " << process.returncode);
 	INFO("stdout: " << process.cout);
 	INFO("stderr: " << process.cerr);
