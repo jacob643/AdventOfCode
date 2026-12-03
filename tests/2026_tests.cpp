@@ -1,5 +1,3 @@
-#include <catch2/catch_test_macros.hpp>
-#include <subprocess.hpp>
 #include "helper.h"
 
 // template:
@@ -58,3 +56,58 @@ AOCTEST(2026, 2, 2, 1, std::string(R"(rybryb)"), 32);
 AOCTEST(2026, 2, 2, 2, std::string(R"(vrvbvg)"), 33);
 AOCTEST(2026, 2, 2, 3, std::string(R"(groovyyoyo)"), 55);
 AOCTEST(2026, 2, 2, 4, std::string(R"(roygbvroygbvroygbv)"), 103);
+
+AOCTEST(2026, 3, 1, 1, std::string(R"(#...#
+.....
+.....
+.....
+#...#)"), 1);
+
+AOCTEST(2026, 3, 1, 2, std::string(R"(.#..#
+.....
+.....
+.#..#
+.....)"), 1);
+AOCTEST(2026, 3, 1, 3, std::string(R"(.....
+.....
+.##..
+.##..
+.....)"), 1);
+AOCTEST(2026, 3, 1, 4, std::string(R"(#.###
+.##.#
+##.##
+.#.#.
+.##.#)"), 1);
+
+AOCTEST(2026, 3, 1, 5, std::string(R"(#..#
+.##.
+.##.
+#..#)"), 2);
+AOCTEST(2026, 3, 1, 6, std::string(R"(#...#
+.....
+..#.#
+.....
+#.#.#)"), 2);
+AOCTEST(2026, 3, 1, 7, std::string(R"(#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#)"), 2);
+AOCTEST(2026, 3, 1, 8, std::string(R"(.##..
+.##.#
+.....
+#.##.
+..##.)"), 2);
+
+AOCTEST(2026, 3, 1, 9, std::string(R"(#.#.#
+.....
+#.#.#
+.....
+#.#.#)"), 5);
+AOCTEST(2026, 3, 1, 10, std::string(R"(#####
+#####
+#####
+#####
+#####)"), 30);
