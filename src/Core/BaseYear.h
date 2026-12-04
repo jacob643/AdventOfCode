@@ -10,7 +10,7 @@ struct Year
 	virtual ~Year()
 	{}
 
-	virtual void Execute(int day, int part) = 0;
+	virtual std::string Execute(int day, int part) = 0; // get implemented here somehow
 
 protected:
 	int year;

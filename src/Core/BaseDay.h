@@ -11,24 +11,39 @@ public:
 
 	virtual ~Day() {}
 
-	virtual void Execute(int part)
+	virtual std::string Execute(int part, std::optional<std::string> input = std::optional<std::string>())
 	{
+		int year = 2026; //todo get from parent somehow
+		std::ifstream dataFile;
+		std::istringstream dataInput;
+		std::istream* data;
+
+		if (input.has_value())
+		{
+			dataInput = std::istringstream(input.value());
+			data = &dataInput;
+		}
+		else
+		{
+			dataFile = GetInput(year, dayNumber);
+			data = &dataFile;
+		}
+
 		switch (part)
 		{
 		case 1:
-			ExecutePart1();
-			break;
+			return ExecutePart1(*data);
 		case 2:
-			ExecutePart2();
-			break;
+			return ExecutePart2(*data);
 		default:
 			std::cerr << "Invalid part " << part << std::endl;
+			return "invalid part " + std::to_string(part);
 		}
 	}
 
 protected:
 	const int dayNumber;
 
-	virtual void ExecutePart1() = 0;
-	virtual void ExecutePart2() = 0;
+	virtual std::string ExecutePart1(std::istream& data) = 0;
+	virtual std::string ExecutePart2(std::istream& data) = 0;
 };

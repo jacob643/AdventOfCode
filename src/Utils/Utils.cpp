@@ -1,6 +1,6 @@
 #include "Utils.h"
 
-void TimeTest(const std::function<void()>& func)
+std::string TimeTest(const std::function<void()>& func)
 {
 	using namespace std::chrono;
 
@@ -11,18 +11,20 @@ void TimeTest(const std::function<void()>& func)
 	auto microS = duration_cast<microseconds>(end - start).count();
 	auto milliS = duration_cast<milliseconds>(end - start).count();
 	auto sec = duration_cast<seconds>(end - start).count();
+	std::string out;
 	if (sec > 0)
 	{
-		std::cout << sec << " s" << std::endl;
+		out = std::to_string(sec) + " s";
 	}
 	else if (milliS > 0)
 	{
-		std::cout << milliS << " ms" << std::endl;
+		out = std::to_string(milliS) + " ms";
 	}
 	else
 	{
-		std::cout << microS << " microseconds" << std::endl;
+		out = std::to_string(microS) + " microseconds";
 	}
+	return out;
 }
 
 std::istringstream GetInput()

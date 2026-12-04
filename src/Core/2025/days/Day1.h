@@ -11,15 +11,13 @@ namespace year2025
 			: Day(1)
 		{}
 	protected:
-		void ExecutePart1();
-		void ExecutePart2();
+		virtual std::string ExecutePart1(std::istream& data) override;
+		virtual std::string ExecutePart2(std::istream& data) override;
 	};
 }
 
-void year2025::Day1::ExecutePart1()
+std::string year2025::Day1::ExecutePart1(std::istream& data)
 {
-	std::cout << "Executing Day 1" << std::endl;
-	std::istringstream data = GetInput();
 	int arrow = 50;
 	char c;
 	int move = 0;
@@ -43,12 +41,12 @@ void year2025::Day1::ExecutePart1()
 			password++;
 		}
 	}
-	std::cout << "Password1: " << password << std::endl;
+	return std::to_string(password);
+	//Password1: 1105
 }
 
-void year2025::Day1::ExecutePart2()
+std::string year2025::Day1::ExecutePart2(std::istream& data)
 {
-	std::istringstream data = GetInput();
 	int arrow = 50;
 	char c;
 	int move = 0;
@@ -81,7 +79,7 @@ void year2025::Day1::ExecutePart2()
 
 		password += div;
 	}
-	std::cout << "Password2: " << password << std::endl;
-	//Password1: 1105
+
+	return std::to_string(password);
 	//Password2: 6599
 }

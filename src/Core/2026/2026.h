@@ -5,5 +5,5 @@ struct Year2026 : public Year
 {
 	Year2026() : Year(2026) {}
 
-	virtual void Execute(int day, int part) override;
+	virtual std::string Execute(int day, int part) override;
 };

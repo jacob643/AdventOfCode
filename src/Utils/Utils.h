@@ -18,7 +18,9 @@
 #include <unordered_set>
 #include <functional>
 #include <math.h>
+#include <catch2/catch_test_macros.hpp>
 
 std::ifstream GetInput(int year, int day);
 std::istringstream GetInput();
-void TimeTest(const std::function<void()>& func);
+std::string TimeTest(const std::function<void()>& func);
+

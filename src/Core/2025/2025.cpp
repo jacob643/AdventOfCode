@@ -1174,12 +1174,12 @@ void Day12(std::istream& data)
 	std::cout << "undetermined: " << undetermined << std::endl;
 }
 
-void Year2025::Execute(int day, int part)
+std::string Year2025::Execute(int day, int part)
 {
 	std::istringstream data = GetInput();
 	switch (day)
 	{
-	case 1: year2025::Day1().Execute(part); break;
+	case 1: return year2025::Day1().Execute(part);
 	case 2: Day2(data); break;
 	case 3: Day3(data); break;
 	case 4: Day4(data); break;
@@ -1193,6 +1193,7 @@ void Year2025::Execute(int day, int part)
 	case 12: Day12(data); break;
 	default:
 		std::cerr << "Unimplemented day: " << year << " " << day << std::endl;
-		return;
+		return "";
 	}
+	return "";
 }

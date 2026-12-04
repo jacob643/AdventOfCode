@@ -4,27 +4,11 @@
 #include "Core/2025/2025.h"
 #include "Core/2026/2026.h"
 
-bool isVerbose = false;
-
-// input is std::in
-// expects input | App.exe <year> <day> <part>
+// expects App.exe <year> <day> <part>
 int main(int argc, char* argv[])
 {
 	Puzzle puzzle = ParseInput(argc, argv);
-	auto exeFunc = [&]() {
-		Execute(puzzle);
-	};
-
-	if (isVerbose)
-	{
-		std::cout << "Executing year " << puzzle.year << ", day " << puzzle.day << ", part " << puzzle.part << std::endl;
-		TimeTest(exeFunc);
-	}
-	else
-	{
-		exeFunc();
-	}
-
+	Execute(puzzle);
 	return 0;
 }
 
@@ -50,13 +34,12 @@ Puzzle ParseInput(int argc, char* argv[])
 		out.part = std::stoi(argv[3]);
 	}
 
-	isVerbose = argc > 4 && std::string(argv[4]) == "-v";
-
 	return out;
 }
 
 void Execute(const Puzzle& puzzle)
 {
+	std::cout << "Executing " << puzzle.year << " day " << puzzle.day << " part " << puzzle.part << std::endl;
 	switch (puzzle.year)
 	{
 	case 2015:
@@ -65,8 +48,16 @@ void Execute(const Puzzle& puzzle)
 	case 2025:
 		Year2025().Execute(puzzle.day, puzzle.part);
 		break;
-	case 2026: Year2026().Execute(puzzle.day, puzzle.part);
+	case 2026:
+	{
+		std::string result;
+		std::string time = TimeTest([&]()
+		{
+			result = Year2026().Execute(puzzle.day, puzzle.part);
+		});
+		std::cout << result << " in " << time << std::endl;
 		break;
+	}
 	default:
 		std::cerr << "Year not implemented" << std::endl;
 		break;
