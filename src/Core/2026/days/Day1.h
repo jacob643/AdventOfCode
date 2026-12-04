@@ -3,18 +3,22 @@
 #include "Core/BaseDay.h"
 
 
-struct Day1 : public Day
+namespace year2026
 {
-public:
-	Day1()
-		: Day(1)
-	{}
-protected:
-	void ExecutePart1();
-	void ExecutePart2();
-};
 
-void Day1::ExecutePart1()
+	struct Day1 : public Day
+	{
+	public:
+		Day1()
+			: Day(1)
+		{
+		}
+	protected:
+		void ExecutePart1();
+		void ExecutePart2();
+	};
+}
+void year2026::Day1::ExecutePart1()
 {
 	std::istringstream data = GetInput();
 	size_t max[3] = { 0, 0, 0 };
@@ -45,7 +49,7 @@ void Day1::ExecutePart1()
 	std::cout << max[0] * max[1] * max[2] << std::endl;
 }
 
-void Day1::ExecutePart2()
+void year2026::Day1::ExecutePart2()
 {
 	std::istringstream data = GetInput();
 	size_t min[3] = { 0, 0, 0 };

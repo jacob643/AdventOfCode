@@ -1,5 +1,9 @@
 #pragma once
-namespace AoC2025
+#include <Core/BaseYear.h>
+
+struct Year2025 : public Year
 {
-	void Day(int d);
-}
+	Year2025() : Year(2025) {}
+
+	virtual void Execute(int day, int part) override;
+};

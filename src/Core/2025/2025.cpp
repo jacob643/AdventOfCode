@@ -1,70 +1,18 @@
 #include "2025.h"
 #include "Utils/Utils.h"
+#include "Core/2025/days/day1.h"
+//#include "Core/2025/days/day2.h"
+//#include "Core/2025/days/day3.h"
+//#include "Core/2025/days/day4.h"
+//#include "Core/2025/days/day5.h"
+//#include "Core/2025/days/day6.h"
+//#include "Core/2025/days/day7.h"
+//#include "Core/2025/days/day8.h"
+//#include "Core/2025/days/day9.h"
+//#include "Core/2025/days/day10.h"
+//#include "Core/2025/days/day11.h"
+//#include "Core/2025/days/day12.h"
 
-void Day1(std::istream& data)
-{
-	std::cout << "Executing Day 1" << std::endl;
-	int arrow = 50;
-	char c;
-	int move = 0;
-	int password = 0;
-
-	while (data.good())
-	{
-		data >> c;
-		data >> move;
-		if (c == 'L')
-		{
-			arrow -= move;
-		}
-		if (c == 'R')
-		{
-			arrow += move;
-		}
-		arrow %= 100;
-		if (arrow == 0)
-		{
-			password++;
-		}
-	}
-	std::cout << "Password1: " << password << std::endl;
-
-	data.seekg(0);
-	arrow = 50;
-	move = 0;
-	password = 0;
-
-	while (data.good())
-	{
-		data >> c;
-		data >> move;
-
-		if (arrow == 0 && c == 'L')
-		{
-			password--;
-		}
-
-		arrow += (c == 'R') ? move : -move;
-
-		int div = arrow / 100;
-
-		if (arrow < 1)
-		{
-			div = -div + 1;
-		}
-
-		arrow %= 100;
-		if (arrow < 0)
-		{
-			arrow += 100;
-		}
-
-		password += div;
-	}
-	std::cout << "Password2: " << password << std::endl;
-	//Password1: 1105
-	//Password2: 6599
-}
 
 void Day2(std::istream& data)
 {
@@ -1226,12 +1174,12 @@ void Day12(std::istream& data)
 	std::cout << "undetermined: " << undetermined << std::endl;
 }
 
-void AoC2025::Day(int n)
+void Year2025::Execute(int day, int part)
 {
-	std::ifstream data = GetInput(2025, n);
-	switch (n)
+	std::istringstream data = GetInput();
+	switch (day)
 	{
-	case 1: Day1(data); break;
+	case 1: year2025::Day1().Execute(part); break;
 	case 2: Day2(data); break;
 	case 3: Day3(data); break;
 	case 4: Day4(data); break;
@@ -1244,7 +1192,7 @@ void AoC2025::Day(int n)
 	case 11: Day11(data); break;
 	case 12: Day12(data); break;
 	default:
-		std::cerr << "Invalid day: " << n << std::endl;
+		std::cerr << "Unimplemented day: " << year << " " << day << std::endl;
 		return;
 	}
 }

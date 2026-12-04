@@ -2,22 +2,24 @@
 
 #include "Core/BaseDay.h"
 
-
-struct Day2 : public Day
+namespace year2026
 {
-public:
-	Day2()
-		: Day(2)
+	struct Day2 : public Day
 	{
-	}
-protected:
-	const int mapSize = 6;
-	void ExecutePart1();
-	void ExecutePart2();
-	int toId(char c);
-};
+	public:
+		Day2()
+			: Day(2)
+		{
+		}
+	protected:
+		const int mapSize = 6;
+		void ExecutePart1();
+		void ExecutePart2();
+		int toId(char c);
+	};
+}
 
-void Day2::ExecutePart1()
+void year2026::Day2::ExecutePart1()
 {
 	std::istringstream data = GetInput();
 
@@ -39,7 +41,7 @@ void Day2::ExecutePart1()
 	std::cout << sum << std::endl;
 }
 
-void Day2::ExecutePart2()
+void year2026::Day2::ExecutePart2()
 {
 	std::istringstream data = GetInput();
 	std::unordered_map<int, size_t> amountChar;
@@ -70,7 +72,7 @@ void Day2::ExecutePart2()
 	std::cout << sum << std::endl;
 }
 
-int Day2::toId(char c)
+int year2026::Day2::toId(char c)
 {
 	const std::string map = "roygbv";
 	for (int i = 0; i < map.size(); i++)

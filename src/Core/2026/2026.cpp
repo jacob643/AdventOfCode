@@ -4,6 +4,7 @@
 #include "Core/2026/days/day2.h"
 #include "Core/2026/days/day3.h"
 
+using namespace year2026;
 
 void Year2026::Execute(int day, int part)
 {

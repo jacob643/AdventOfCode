@@ -63,7 +63,7 @@ void Execute(const Puzzle& puzzle)
 		AoC2015::Day(puzzle.day);
 		break;
 	case 2025:
-		AoC2025::Day(puzzle.day);
+		Year2025().Execute(puzzle.day, puzzle.part);
 		break;
 	case 2026: Year2026().Execute(puzzle.day, puzzle.part);
 		break;

@@ -2,24 +2,26 @@
 
 #include "Core/BaseDay.h"
 
-
-struct Day3 : public Day
+namespace year2026
 {
-public:
-	Day3()
-		: Day(3)
+	struct Day3 : public Day
 	{
-	}
-protected:
-	std::vector<std::string> map;
-	int nLines = 1;
+	public:
+		Day3()
+			: Day(3)
+		{
+		}
+	protected:
+		std::vector<std::string> map;
+		int nLines = 1;
 
-	void ExecutePart1();
-	void ExecutePart2();
-	bool isTree(int i, int j);
-};
+		void ExecutePart1();
+		void ExecutePart2();
+		bool isTree(int i, int j);
+	};
+}
 
-bool Day3::isTree(int i, int j)
+bool year2026::Day3::isTree(int i, int j)
 {
 	if (i < 0 ||
 		j < 0 ||
@@ -32,7 +34,7 @@ bool Day3::isTree(int i, int j)
 	return map[i][j] == '#';
 }
 
-void Day3::ExecutePart1()
+void year2026::Day3::ExecutePart1()
 {
 	map.clear();
 	std::istringstream data = GetInput();
@@ -75,7 +77,7 @@ void Day3::ExecutePart1()
 	std::cout << sum << std::endl;
 }
 
-void Day3::ExecutePart2()
+void year2026::Day3::ExecutePart2()
 {
 	map.clear();
 	std::istringstream data = GetInput();
@@ -123,26 +125,3 @@ void Day3::ExecutePart2()
 
 	std::cout << sum << std::endl;
 }
-//..#..#.
-//.......
-//.......
-//..#..#.
-//.......
-//.......
-//.......
-//
-//..#....
-//....#..
-//.#.....
-//...#...
-//.......
-//.......
-//.......
-//
-//..#....
-//#......
-//...#...
-//.#.....
-//.......
-//.......
-//.......
