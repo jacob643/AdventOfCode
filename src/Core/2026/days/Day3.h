@@ -46,7 +46,7 @@ void year2026::Day3::ExecutePart1()
 		map.push_back(temp);
 		if (i == 0)
 		{
-			nLines = map[i].size();
+			nLines = static_cast<int>(map[i].size());
 		}
 	}
 
@@ -89,7 +89,7 @@ void year2026::Day3::ExecutePart2()
 		map.push_back(temp);
 		if (i == 0)
 		{
-			nLines = map[i].size();
+			nLines = static_cast<int>(map[i].size());
 		}
 	}
 
