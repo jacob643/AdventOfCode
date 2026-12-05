@@ -26,6 +26,14 @@ add_executable(AoC src/AdventOfCode.cpp)
 target_link_libraries(AoC PRIVATE aoc_core)
 target_compile_features(AoC PRIVATE cxx_std_20)
 
+# Make the puzzle data available next to the executable so days that read
+# files (GetInput(year, day)) work regardless of the working directory.
+add_custom_command(TARGET AoC POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy_directory
+		"${CMAKE_SOURCE_DIR}/data"
+		"$<TARGET_FILE_DIR:AoC>/data"
+)
+
 if(BUILD_TESTING)
 	add_subdirectory(tests)
 endif()
