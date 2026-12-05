@@ -15,6 +15,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <limits>
+#include <numeric>
 #include <unordered_set>
 #include <functional>
 #include <math.h>
