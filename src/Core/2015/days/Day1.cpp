@@ -27,11 +27,11 @@ void y2015::Day1::ComputeMovement(std::istream& data)
 std::string y2015::Day1::ExecutePart1(std::istream& data)
 {
 	ComputeMovement(data);
-	return std::to_string(enterBasement);
+	return std::to_string(pos);
 }
 
 std::string y2015::Day1::ExecutePart2(std::istream& data)
 {
 	ComputeMovement(data);
-	return std::to_string(pos);
+	return std::to_string(enterBasement);
 }
