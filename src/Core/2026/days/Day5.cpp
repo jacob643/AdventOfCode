@@ -2,48 +2,45 @@
 
 void y2026::Day5::Button::ApplyTo(int& num)
 {
+	int prev = num;
 	switch (type)
 	{
-	case 'n':
-	{
-		NoOp(num);
-		return;
-	}
 	case 'a':
 	{
 		Append(num);
-		return;
+		break;
 	}
 	case '*':
 	{
 		Mul(num);
-		return;
+		break;
 	}
 	case '/':
 	{
 		Div(num);
-		return;
+		break;
 	}
 	case 'r':
 	{
 		Replace(num);
-		return;
+		break;
 	}
 	case 'o':
 	{
 		Octal(num);
-		return;
+		break;
 	}
 	case 'b':
 	{
 		Backspace(num);
-		return;
+		break;
 	}
 	}
-}
 
-void y2026::Day5::Button::NoOp(int& num)
-{
+	if (num >= 10000)
+	{
+		num = prev;
+	}
 }
 
 void y2026::Day5::Button::Append(int& num)
@@ -103,7 +100,6 @@ void y2026::Day5::Button::Backspace(int& num)
 
 void y2026::Day5::ReadButtons(std::istream& data)
 {
-	buttonList.push_back(Button('n'));
 	char c;
 	while ((data >> c).good())
 	{
@@ -156,35 +152,52 @@ void y2026::Day5::ReadButtons(std::istream& data)
 	}
 }
 
+void y2026::Day5::AddButtonPress()
+{
+	std::unordered_set<int> newNums;
+	for (const int val : possibleNums)
+	{
+		for (Button button : buttonList)
+		{
+			int num = val;
+			button.ApplyTo(num);
+			newNums.insert(num);
+		}
+	}
+	for (int newNum : newNums)
+	{
+		possibleNums.insert(newNum);
+	}
+}
+
+std::string y2026::Day5::GetOutput()
+{
+	return std::to_string(std::accumulate(possibleNums.begin(), possibleNums.end(), 0, [](int acc, int next) { return acc + next;}));
+}
+
 std::string y2026::Day5::ExecutePart1(std::istream& data)
 {
 	ReadButtons(data);
 
-	for (int i = 0; i < buttonList.size(); i++)
+	for (int i = 0; i < 3; i++)
 	{
-		// optim: have an undo to do steps along the way instead.
-		// actually, remove the noOp, add 0 to the possible num, iterate 3 times on the possibleNums to add a button press.
-		for (int j = 0; j < buttonList.size(); j++)
-		{
-			for (int k = 0; k < buttonList.size(); k++)
-			{
-				int x = 0;
-				buttonList[i].ApplyTo(x);
-				buttonList[j].ApplyTo(x);
-				buttonList[k].ApplyTo(x);
-				possibleNums.insert(x);
-			}
-		}
+		AddButtonPress();
 	}
 
-
-	return std::to_string(std::accumulate(possibleNums.begin(), possibleNums.end(), 0, [](int acc, int next) { return acc + next;}));
+	return GetOutput();
 }
 
 std::string y2026::Day5::ExecutePart2(std::istream& data)
 {
+	ReadButtons(data);
+	size_t prevAmount = 0;
+	while (prevAmount != possibleNums.size())
+	{
+		prevAmount = possibleNums.size();
+		AddButtonPress();
+	}
 
-	return "";
+	return GetOutput();
 }
 
 

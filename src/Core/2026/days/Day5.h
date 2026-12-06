@@ -24,7 +24,6 @@ namespace y2026
 			const int A;
 			const int B;
 		private:
-			void NoOp(int& num);
 			void Append(int& num);
 			void Mul(int& num);
 			void Div(int& num);
@@ -36,8 +35,12 @@ namespace y2026
 	protected:
 		virtual std::string ExecutePart1(std::istream& data) override;
 		virtual std::string ExecutePart2(std::istream& data) override;
+
+		std::string GetOutput();
 		void ReadButtons(std::istream& data);
+		void AddButtonPress();
+
 		std::vector<Button> buttonList;
-		std::unordered_set<int> possibleNums;
+		std::unordered_set<int> possibleNums{ 0 };
 	};
 }
