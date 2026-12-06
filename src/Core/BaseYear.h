@@ -15,13 +15,15 @@ struct Year
 
 	virtual std::string Execute(int day, int part)
 	{
+		std::ifstream data = GetInput(year, day);
+
 		auto dayIter = dayMap.find(day);
 		if (dayIter == dayMap.end())
 		{
 			std::cerr << "Unimplemented day: " << year << " " << day << std::endl;
 			return "";
 		}
-		return dayIter->second->Execute(part);
+		return dayIter->second->Execute(part, data);
 	}
 
 protected:

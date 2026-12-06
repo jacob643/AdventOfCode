@@ -27,7 +27,9 @@ TEST_CASE(("2626day8part1test1"), ("[2026][day8][part1]"))
 	INFO("input:\n" << input);
 	y2025::Day8 day;
 	day.nJunctions = 10;
-	CHECK(day.Execute(1, input) == "40");
+
+	std::istringstream data(input);
+	CHECK(day.Execute(1, data) == "40");
 }
 
 TEST_CASE(("2626day8part2test1"), ("[2026][day8][part2]"))
@@ -56,5 +58,7 @@ TEST_CASE(("2626day8part2test1"), ("[2026][day8][part2]"))
 	INFO("input:\n" << input);
 	y2025::Day8 day;
 	day.nJunctions = 10;
-	CHECK(day.Execute(2, input) == "25272");
+
+	std::istringstream data(input);
+	CHECK(day.Execute(2, data) == "25272");
 }

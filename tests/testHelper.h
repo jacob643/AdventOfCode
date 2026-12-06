@@ -9,5 +9,6 @@
 TEST_CASE((#year "day" #day "part" #part "test" #id), ("[" #year "][day" #day "][part" #part "]")) \
 { \
 	INFO("input:\n" << in);\
-	CHECK(y##year::Day##day().Execute(part, in) == out);\
+	std::istringstream data(in);\
+	CHECK(y##year::Day##day().Execute(part, data) == out);\
 }
