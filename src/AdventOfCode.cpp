@@ -4,11 +4,19 @@
 #include "Core/2025/2025.h"
 #include "Core/2026/2026.h"
 
+std::unordered_map<int, std::shared_ptr<Year>> GetYearMap()
+{
+	std::unordered_map<int, std::shared_ptr<Year>> yearMap;
+	AOC_INIT_YEAR(2015);
+	AOC_INIT_YEAR(2025);
+	AOC_INIT_YEAR(2026);
+	return yearMap;
+}
+
 // expects App.exe <year> <day> <part>
 int main(int argc, char* argv[])
 {
-	Puzzle puzzle = ParseInput(argc, argv);
-	Execute(puzzle);
+	Execute(ParseInput(argc, argv));
 	return 0;
 }
 
@@ -39,27 +47,20 @@ Puzzle ParseInput(int argc, char* argv[])
 
 void Execute(const Puzzle& puzzle)
 {
-	std::cout << "Executing " << puzzle.year << " day " << puzzle.day << " part " << puzzle.part << std::endl;
-	switch (puzzle.year)
+	auto yearMap = GetYearMap();
+	auto yearIter = yearMap.find(puzzle.year);
+	if (yearIter == yearMap.end())
 	{
-	case 2015:
-		AoC2015::Day(puzzle.day);
-		break;
-	case 2025:
-		Year2025().Execute(puzzle.day, puzzle.part);
-		break;
-	case 2026:
-	{
-		std::string result;
-		std::string time = TimeTest([&]()
-		{
-			result = Year2026().Execute(puzzle.day, puzzle.part);
-		});
-		std::cout << result << " in " << time << std::endl;
-		break;
-	}
-	default:
 		std::cerr << "Year not implemented" << std::endl;
-		break;
+		return;
 	}
+
+	std::cout << "Executing " << puzzle.year << " day " << puzzle.day << " part " << puzzle.part << std::endl;
+	std::string result;
+	std::string time = TimeTest([&]()
+	{
+		result = yearIter->second->Execute(puzzle.day, puzzle.part);
+	});
+
+	std::cout << result << " in " << time << std::endl;
 }

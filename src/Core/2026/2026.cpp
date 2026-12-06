@@ -1,11 +1,11 @@
 #include "2026.h"
 #include "2026.h"
 #include "Utils/Utils.h"
-#include "Core/2026/days/day1.h"
-#include "Core/2026/days/day2.h"
-#include "Core/2026/days/day3.h"
-#include "Core/2026/days/day4.h"
-#include "Core/2026/days/day5.h"
+#include "Core/2026/days/Day1.h"
+#include "Core/2026/days/Day2.h"
+#include "Core/2026/days/Day3.h"
+#include "Core/2026/days/Day4.h"
+#include "Core/2026/days/Day5.h"
 
 using namespace y2026;
 

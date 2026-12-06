@@ -2,7 +2,6 @@
 #include <iostream>
 #include <Core/BaseDay.h>
 
-#define AOC_INIT_DAY(day) dayMap[day] = std::make_shared<Day##day>();
 
 struct Year
 {

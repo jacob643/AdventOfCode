@@ -1,5 +1,7 @@
 #pragma once
-namespace AoC2015
+#include <Core/BaseYear.h>
+
+struct Year2015 : public Year
 {
-	void Day(int d);
-}
+	Year2015();
+};

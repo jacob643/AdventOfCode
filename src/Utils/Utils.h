@@ -22,6 +22,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 std::ifstream GetInput(int year, int day);
-std::istringstream GetInput();
 std::string TimeTest(const std::function<void()>& func);
 
+#define AOC_INIT_DAY(day) dayMap[day] = std::make_shared<Day##day>();
+#define AOC_INIT_YEAR(year) yearMap[year] = std::make_shared<Year##year>();
