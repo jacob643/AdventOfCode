@@ -9,7 +9,7 @@ public:
 		: dayNumber(dayNumber)
 	{}
 
-	virtual ~Day() {}
+	virtual ~Day() = default;
 
 	virtual std::string Execute(int part, std::optional<std::string> input = std::optional<std::string>())
 	{

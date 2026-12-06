@@ -1,4 +1,5 @@
 #include "2026.h"
+#include "2026.h"
 #include "Utils/Utils.h"
 #include "Core/2026/days/day1.h"
 #include "Core/2026/days/day2.h"
@@ -8,17 +9,12 @@
 
 using namespace y2026;
 
-std::string Year2026::Execute(int day, int part)
+Year2026::Year2026()
+	: Year(2026)
 {
-	switch (day)
-	{
-	case 1: return Day1().Execute(part);
-	case 2: return Day2().Execute(part);
-	case 3: return Day3().Execute(part);
-	case 4: return Day4().Execute(part);
-	case 5: return Day5().Execute(part);
-	default:
-		std::cerr << "Unimplemented day: " << year << " " << day << std::endl;
-		return "";
-	}
+	AOC_INIT_DAY(1);
+	AOC_INIT_DAY(2);
+	AOC_INIT_DAY(3);
+	AOC_INIT_DAY(4);
+	AOC_INIT_DAY(5);
 }
