@@ -14,11 +14,25 @@ std::string TimeTest(const std::function<void()>& func)
 	std::string out;
 	if (sec > 0)
 	{
-		out = std::to_string(sec) + " s";
+		auto secstr = std::to_string(sec);
+		if (secstr.size() < 3)
+		{
+			auto millistr = std::to_string(milliS);
+			millistr.resize(3 - secstr.size());
+			secstr += "." + millistr;
+		}
+		out = secstr + " s";
 	}
 	else if (milliS > 0)
 	{
-		out = std::to_string(milliS) + " ms";
+		auto millistr = std::to_string(milliS);
+		if (millistr.size() < 3)
+		{
+			auto microstr = std::to_string(microS);
+			microstr.resize(3 - millistr.size());
+			millistr += "." + microstr;
+		}
+		out = millistr + " ms";
 	}
 	else
 	{
