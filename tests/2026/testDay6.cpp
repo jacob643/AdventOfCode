@@ -1,5 +1,12 @@
 #include <testHelper.h>
-#include <Core/2026/days/Day5.h>
+#include <Core/2026/days/Day6.h>
 
-AOC_DAY_TEST(2026, 5, 1, 1, R"([9] [*9] [/2] [1->9] [oct] [bksp])", "4268");
-AOC_DAY_TEST(2026, 5, 2, 1, R"([9] [*9] [/2] [1->9] [oct] [bksp])", "35332647");
+AOC_DAY_TEST(2026, 6, 1, 1, R"(7-8
+6-9,8
+1-4,6
+5-7,6,2
+9-2,4
+3-1
+8-3)", "6");
+
+//AOC_DAY_TEST(2026, 6, 2, 1, R"(input)", "35332647");

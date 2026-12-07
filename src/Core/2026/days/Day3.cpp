@@ -39,7 +39,7 @@ std::string y2026::Day3::ExecutePart1(std::istream& data)
 				continue;
 			}
 
-			for (int k = 1; i + k < nLines && j + k < nLines; k++)
+			for (int k = 1; i + k < nLines && j + k < nLines; k++)// optim for not checking outside map goal: under 118s
 			{
 				if (!isTree(i + k, j) ||
 					!isTree(i, j + k) ||
