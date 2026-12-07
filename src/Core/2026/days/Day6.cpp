@@ -177,18 +177,6 @@ bool y2026::Day6::HasConnection(int a, const std::vector<int>& bList)
 		}
 	}
 	return true;
-	// a has connections with all b lights
-	//return std::accumulate(bList.begin(), bList.end(), true,
-	//	[this, a](bool acc, int b)
-	//{
-	//	if (!acc) return false;
-	//	return std::accumulate(connections[a].begin(), connections[a].end(), false,
-	//		[this, b](bool acc, int aLink)
-	//	{
-	//		if (acc) return true;
-	//		return b == aLink;
-	//	});
-	//});
 }
 
 
