@@ -2,14 +2,6 @@
 
 std::string y2015::Day6::ExecutePart1(std::istream& data)
 {
-	for (bool(&lightRow)[1000] : lights)
-	{
-		for (bool& light : lightRow)
-		{
-			light = 0;
-		}
-	}
-
 	int sum = 0;
 
 	std::string str;
@@ -58,7 +50,7 @@ std::string y2015::Day6::ExecutePart1(std::istream& data)
 		}
 	}
 
-	for (const bool(&lightRow)[1000] : lights)
+	for (const std::vector<bool>& lightRow : lights)
 	{
 		for (const bool& light : lightRow)
 		{
@@ -73,13 +65,7 @@ std::string y2015::Day6::ExecutePart1(std::istream& data)
 
 std::string y2015::Day6::ExecutePart2(std::istream& data)
 {
-	for (int(&lightRow)[1000] : lightsLevels)
-	{
-		for (int& light : lightRow)
-		{
-			light = 0;
-		}
-	}
+
 	int sum = 0;
 	std::string str;
 	int val[4];
@@ -130,7 +116,7 @@ std::string y2015::Day6::ExecutePart2(std::istream& data)
 		}
 	}
 
-	for (const int(&lightRow)[1000] : lightsLevels)
+	for (const std::vector<int>& lightRow : lightsLevels)
 	{
 		for (const int& light : lightRow)
 		{

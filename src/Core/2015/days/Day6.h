@@ -9,13 +9,21 @@ namespace y2015
 	public:
 		Day6()
 			: Day(6)
-		{}
+		{
+			lightsLevels.resize(1000, {});
+			lights.resize(1000, {});
+			for (int i = 0; i < 1000; i++)
+			{
+				lightsLevels[i].resize(1000, 0);
+				lights[i].resize(1000, false);
+			}
+		}
 
 	protected:
 		virtual std::string ExecutePart1(std::istream& data) override;
 		virtual std::string ExecutePart2(std::istream& data) override;
 
-		int lightsLevels[1000][1000];
-		bool lights[1000][1000];
+		std::vector<std::vector<int>> lightsLevels{};
+		std::vector<std::vector<bool>> lights{};
 	};
 }

@@ -4,8 +4,6 @@
 
 void y2015::Day1::ComputeMovement(std::istream& data)
 {
-	std::cout << "Executing Day 1" << std::endl;
-
 	char c;
 	for (size_t i = 1; (data >> c).good(); i++)
 	{
