@@ -9,7 +9,89 @@ std::string y2026::Day6::ExecutePart1(std::istream& data)
 
 std::string y2026::Day6::ExecutePart2(std::istream& data)
 {
-	return "";
+	ReadConnections(data);
+	FillGrid();
+	FindTargets();
+
+	// flip
+	bool anchorSpin = GetSpin(anchorDest);
+	bool currentSpin = GetSpin(targetsPos);
+
+	if (anchorSpin != currentSpin)
+	{
+		//flip up down by giving negative y values to endPos and target coords.
+		for (int i = 0; i < 4; i++)
+		{
+			targetsPos[i][1] *= -1;
+		}
+	}
+
+	// rotate
+	bool anchor12xpos = (anchorDest[1][0] - anchorDest[0][0]) >= 0;
+	bool anchor12ypos = (anchorDest[1][1] - anchorDest[0][1]) >= 0;
+
+	auto target12xpos = (targetsPos[1][0] - targetsPos[0][0]) >= 0;
+	auto target12ypos = (targetsPos[1][1] - targetsPos[0][1]) >= 0;
+
+	while (anchor12xpos != target12xpos || anchor12ypos != target12ypos)
+	{
+		for (int i = 0; i < 4; i++)
+		{
+			auto temp = targetsPos[i][0];
+			targetsPos[i][0] = -targetsPos[i][1];
+			targetsPos[i][1] = temp;
+		}
+		target12xpos = (targetsPos[1][0] - targetsPos[0][0]) >= 0;
+		target12ypos = (targetsPos[1][1] - targetsPos[0][1]) >= 0;
+	}
+
+
+	//translate
+	int transx = anchorDest[0][0] - targetsPos[0][0];
+	int transy = anchorDest[0][1] - targetsPos[0][1];
+
+	for (int i = 0; i < 4; i++)
+	{
+		targetsPos[i][0] += transx;
+		targetsPos[i][1] += transy;
+	}
+
+	return std::to_string(targetsPos[3][0]) + "," + std::to_string(targetsPos[3][1]);
+}
+
+bool y2026::Day6::GetSpin(const std::vector<std::vector<int>>& points123)
+{
+	std::vector<int> v12{ (points123[1][0] - points123[0][0]), (points123[1][1] - points123[0][1]) };
+	std::vector<int> v13{ (points123[2][0] - points123[0][0]), (points123[2][1] - points123[0][1]) };
+	return (((float)v12[0] * v13[1]) - ((float)v12[1] * v13[0])) > 0;
+}
+
+void y2026::Day6::FindTargets()
+{
+	targetsPos.resize(4);
+
+	for (int i = 0; i < grid.size(); i++)
+	{
+		for (int j = 0; j < grid[i].size(); j++)
+		{
+			if (grid[i][j] == 1)
+			{
+				targetsPos[0] = { i, j };
+			}
+			else if (grid[i][j] == 2)
+			{
+				targetsPos[1] = { i, j };
+			}
+			else if(grid[i][j] == 3)
+			{
+				targetsPos[2] = { i, j };
+			}
+			else if(grid[i][j] == target)
+			{
+				targetsPos[3] = { i, j };
+			}
+		}
+	}
 }
 
 void y2026::Day6::ReadConnections(std::istream& data)
@@ -77,7 +159,7 @@ int y2026::Day6::GetNextContourPiece(const std::vector<int>& from, int edge, int
 			return c;
 		}
 	}
-	assert(false, "contour piece not found!");
+	assert(false); // contour piece not found!
 	return -1;
 }
 
@@ -96,7 +178,7 @@ int y2026::Day6::FindNextPiece(const std::vector<int>& links, int excluding)
 		}
 	}
 
-	assert(false, "next piece not found!");
+	assert(false); // next piece not found!
 	return -1;
 }
 
