@@ -35,6 +35,7 @@ namespace y2026
 		bool HasConnection(int a, const std::vector<int>& b);
 
 		std::vector<std::vector<int>> targetsPos{}; // for 1, 2, 3, and target
+
 		std::map<int, std::unordered_set<int>> connections{};
 		std::vector<std::vector<int>> grid{};
 	};
