@@ -1,4 +1,5 @@
 #include "Day9.h"
+#include "Day9.h"
 
 std::string y2026::Day9::ExecutePart1(std::istream& data)
 {
@@ -25,6 +26,11 @@ void y2026::Day9::Parse(std::istream& data)
 void y2026::Day9::DeduceTilesOnBoard()
 {
 	while (DeduceTilesOnePass());
+}
+
+void y2026::Day9::FillBoardSingleWire()
+{
+
 }
 
 bool y2026::Day9::DeduceTilesOnePass()

@@ -12,6 +12,27 @@ L...#...-.
 ..||..-.-.
 ..........)", "1853455");
 
+TEST_CASE("2026day9part2id1", "[2026][day9][part1]")
+{
+	y2026::Day9 day;
+	day.board = {
+		"F-7#F7",
+		"L.....",
+		"F..JF.",
+		"L..7..",
+		"F.....",
+		"L-J#LJ"};
+	day.DeduceTilesOnBoard();
+	day.FillBoardSingleWire();
+	CHECK(day.board == std::vector<std::string>{
+		"F-7#F7",
+		"L7|FJ|",
+		"FJLJFJ",
+		"L7F7L7",
+		"FJ|L7|",
+		"L-J#LJ"});
+}
+
 TEST_CASE("2026day9part1timeCalc1", "[2026][day9][part1]")
 {
 	y2026::Day9 day;

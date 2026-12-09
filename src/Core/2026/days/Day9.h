@@ -12,6 +12,7 @@ namespace y2026
 		}
 
 		void DeduceTilesOnBoard();
+		void FillBoardSingleWire();
 		size_t GetPrintTime();
 		std::vector<std::string> board;
 	protected:
