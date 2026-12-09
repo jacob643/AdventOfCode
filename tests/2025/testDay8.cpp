@@ -1,7 +1,7 @@
 #include <testHelper.h>
 #include <Core/2025/days/Day8.h>
 
-TEST_CASE(("2626day8part1test1"), ("[2026][day8][part1]"))
+TEST_CASE(("2025day8part1test1"), ("[2025][day8][part1]"))
 {
 	std::string input = R"(162,817,812
 57,618,57
@@ -32,7 +32,7 @@ TEST_CASE(("2626day8part1test1"), ("[2026][day8][part1]"))
 	CHECK(day.Execute(1, data) == "40");
 }
 
-TEST_CASE(("2626day8part2test1"), ("[2026][day8][part2]"))
+TEST_CASE(("2025day8part2test1"), ("[2025][day8][part2]"))
 {
 	std::string input = R"(162,817,812
 57,618,57

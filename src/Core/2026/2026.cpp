@@ -8,6 +8,7 @@
 #include "Core/2026/days/Day5.h"
 #include "Core/2026/days/Day6.h"
 #include "Core/2026/days/Day7.h"
+#include "Core/2026/days/Day8.h"
 
 using namespace y2026;
 
@@ -21,4 +22,5 @@ Year2026::Year2026()
 	AOC_INIT_DAY(5);
 	AOC_INIT_DAY(6);
 	AOC_INIT_DAY(7);
+	AOC_INIT_DAY(8);
 }
