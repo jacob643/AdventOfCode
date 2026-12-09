@@ -1,7 +1,4 @@
 #include "Day8.h"
-#include "Day8.h"
-#include "Day8.h"
-#include "Day8.h"
 
 std::string y2026::Day8::ExecutePart1(std::istream& data)
 {
