@@ -34,7 +34,7 @@ Password start: 8
 Password length: 1)", "a");
 
 AOC_DAY_TEST(2026, 8, 1, 9, R"(Seed: abc
-Password start: 6
+Password start: 9
 Password length: 1)", "c");
 
 AOC_DAY_TEST(2026, 8, 1, 10, R"(Seed: abcde
