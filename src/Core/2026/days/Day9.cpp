@@ -30,6 +30,30 @@ void y2026::Day9::DeduceTilesOnBoard()
 
 void y2026::Day9::FillBoardSingleWire()
 {
+	// starting with:
+	// F-7#F7
+	// L.....
+	// F..JF.
+	// L..7..
+	// F.....
+	// L-J#LJ
+
+	// after checking for next-spot ownership
+
+	// F-7#F7
+	// L7....
+	// FJ.JF.
+	// L7.7.. <-- next step is here, if we go |, we're forced down to our own line.
+	// FJ...|
+	// L-J#LJ
+
+	//after propagating ownership check:
+	// F-7#F7
+	// L7|FJ|
+	// FJLJFJ
+	// L7F7L7
+	// FJ|L7|
+	// L-J#LJ
 
 }
 
