@@ -1,5 +1,4 @@
 #include "Day9.h"
-#include "Day9.h"
 
 std::string y2026::Day9::ExecutePart1(std::istream& data)
 {
@@ -55,6 +54,7 @@ void y2026::Day9::FillBoardSingleWire()
 	// FJ|L7|
 	// L-J#LJ
 
+	// propagation should probably be done with search with back-tracking
 }
 
 bool y2026::Day9::DeduceTilesOnePass()

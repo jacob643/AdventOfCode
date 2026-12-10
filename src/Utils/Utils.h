@@ -17,6 +17,7 @@
 #include <limits>
 #include <numeric>
 #include <unordered_set>
+#include <queue>
 #include <functional>
 #include <math.h>
 #include <catch2/catch_test_macros.hpp>
