@@ -94,6 +94,7 @@ int64_t y2026::Day11::Operation::Apply(const int64_t& acc) const
 std::vector<int64_t> y2026::Day11::Operation::GetPossibleInputs(const std::vector<int64_t>& accList) const
 {
 	std::vector<int64_t> out;
+	out.reserve(accList.size() * 2);
 	for (const auto& acc: accList)
 	{
 		GetPossibleInputs(acc, out);
