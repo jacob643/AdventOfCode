@@ -15,12 +15,12 @@ std::string y2026::Day11::ExecutePart1(std::istream& data)
 std::string y2026::Day11::ExecutePart2(std::istream& data)
 {
 	Parse(data);
-	std::unordered_set<int64_t> outs = { 2026 };
-	for (size_t i = 0; i < 60; i++)
+	std::vector<int64_t> outs = { 2026 };
+	for (size_t i = 0; i < 80; i++)
 	{
 		outs = opList[opList.size() - 1 - i].GetPossibleInputs(outs);
 	}
-	return "only 60 last steps: " + std::to_string(outs.size());
+	return "only 80 last steps of " + std::to_string(opList.size()) + ": " + std::to_string(outs.size());
 }
 
 void y2026::Day11::Parse(std::istream& data)
@@ -70,7 +70,7 @@ void y2026::Day11::Parse(std::istream& data)
 	std::swap(opList.back(), newOp);
 }
 
-int64_t y2026::Day11::Operation::Apply(int64_t acc)
+int64_t y2026::Day11::Operation::Apply(const int64_t& acc) const
 {
 	const bool shouldApply = cond == 't' ||
 		(cond == '<' && acc < comp) ||
@@ -81,17 +81,19 @@ int64_t y2026::Day11::Operation::Apply(int64_t acc)
 		return acc;
 	}
 
+	int64_t out = acc;
+
 	if (type == 's')
 	{
-		acc *= -1;
+		out *= -1;
 	}
 
-	return acc + val;
+	return out + val;
 }
 
-std::unordered_set<int64_t> y2026::Day11::Operation::GetPossibleInputs(const std::unordered_set<int64_t>& accList)
+std::vector<int64_t> y2026::Day11::Operation::GetPossibleInputs(const std::vector<int64_t>& accList) const
 {
-	std::unordered_set<int64_t> out;
+	std::vector<int64_t> out;
 	for (const auto& acc: accList)
 	{
 		GetPossibleInputs(acc, out);
@@ -99,7 +101,7 @@ std::unordered_set<int64_t> y2026::Day11::Operation::GetPossibleInputs(const std
 	return out;
 }
 
-void y2026::Day11::Operation::GetPossibleInputs(int64_t accOut, std::unordered_set<int64_t>& out)
+void y2026::Day11::Operation::GetPossibleInputs(const int64_t& accOut, std::vector<int64_t>& out) const
 {
 	int64_t accNoOp = accOut;
 	int64_t accWithOp;
@@ -113,26 +115,27 @@ void y2026::Day11::Operation::GetPossibleInputs(int64_t accOut, std::unordered_s
 		// reverse of accOut = accWithOp + val
 		accWithOp = accOut - val;
 	}
+
 	if (cond == 't')
 	{
-		out.insert(accWithOp);
+		out.push_back(accWithOp);
 		return;
 	}
 
 	if (cond == '>' && accWithOp > comp)
 	{
-		out.insert(accWithOp);
+		out.push_back(accWithOp);
 	}
 	if (cond == '>' && accNoOp <= comp)
 	{
-		out.insert(accNoOp);
+		out.push_back(accNoOp);
 	}
 	if (cond == '<' && accWithOp < comp)
 	{
-		out.insert(accWithOp);
+		out.push_back(accWithOp);
 	}
 	if (cond == '<' && accNoOp >= comp)
 	{
-		out.insert(accNoOp);
+		out.push_back(accNoOp);
 	}
 }

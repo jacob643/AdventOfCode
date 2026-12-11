@@ -25,10 +25,10 @@ namespace y2026
 			// s: val - acc
 			char type{ 'a' };
 
-			int64_t Apply(int64_t acc);
-			std::unordered_set<int64_t> GetPossibleInputs(const std::unordered_set<int64_t>& accList);
+			int64_t Apply(const int64_t& acc) const;
+			std::vector<int64_t> GetPossibleInputs(const std::vector<int64_t>& accList) const;
 		protected:
-			void GetPossibleInputs(int64_t accOut, std::unordered_set<int64_t>& out);
+			void GetPossibleInputs(const int64_t& accOut, std::vector<int64_t>& out) const;
 		};
 
 		std::vector<Operation> opList{};
