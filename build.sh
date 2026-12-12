@@ -45,7 +45,10 @@ fi
 VSDEVCMD="$(cygpath -w "$VS_PATH/Common7/Tools/VsDevCmd.bat")"
 
 # cmd.exe mangles quoted arguments passed from bash, so drive the build from a
-# temporary batch file kept inside out/ (no spaces in its path).
+# temporary batch file kept inside out/ (no spaces in its path). The file is
+# generated on every run and deleted afterwards, so out/ may be missing (e.g.
+# after a clean) and is recreated here.
+mkdir -p out
 SCRIPT="out/build-msvc.bat"
 cat > "$SCRIPT" <<EOF
 @echo off
