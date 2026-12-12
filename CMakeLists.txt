@@ -26,6 +26,17 @@ add_executable(AoC src/AdventOfCode.cpp)
 target_link_libraries(AoC PRIVATE aoc_core)
 target_compile_features(AoC PRIVATE cxx_std_20)
 
+# Maximum optimization for Release builds:
+#   - CMAKE_BUILD_TYPE=Release already implies /O2 (maximize speed) on MSVC.
+#   - /Ob3 aggressively inlines even in functions not marked inline.
+#   - Interprocedural optimization enables /GL + link-time code generation (/LTCG).
+if(MSVC)
+	target_compile_options(aoc_core PRIVATE $<$<CONFIG:Release>:/Ob3>)
+	target_compile_options(AoC PRIVATE $<$<CONFIG:Release>:/Ob3>)
+endif()
+set_property(TARGET aoc_core PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
+set_property(TARGET AoC PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
+
 # Make the puzzle data available next to the executable so days that read
 # files (GetInput(year, day)) work regardless of the working directory.
 add_custom_command(TARGET AoC POST_BUILD
