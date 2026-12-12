@@ -15,12 +15,8 @@ std::string y2026::Day11::ExecutePart1(std::istream& data)
 std::string y2026::Day11::ExecutePart2(std::istream& data)
 {
 	Parse(data);
-	std::vector<int64_t> outs = { 2026 };
-	for (size_t i = 0; i < 80; i++)
-	{
-		outs = opList[opList.size() - 1 - i].GetPossibleInputs(outs);
-	}
-	return "only 80 last steps of " + std::to_string(opList.size()) + ": " + std::to_string(outs.size());
+	ComputeRangeListForAllOps();
+	return std::to_string(GetRangeAmount(2026));
 }
 
 void y2026::Day11::Parse(std::istream& data)
@@ -70,6 +66,150 @@ void y2026::Day11::Parse(std::istream& data)
 	std::swap(opList.back(), newOp);
 }
 
+void y2026::Day11::ComputeRangeListForAllOps()
+{
+	for (const auto& op : opList)
+	{
+		ComputeRangeListForOp(op);
+	}
+}
+
+void y2026::Day11::ComputeRangeListForOp(const Operation& op)
+{
+	SplitRangeListForOp(op);
+	ApplyRangeListForOp(op);
+	SplitRangeListOverlap();
+	TryMergeRangeList();
+}
+
+void y2026::Day11::SplitRangeListForOp(const Operation& op)
+{
+	if (op.cond == 't') return;
+
+	for (int i = 0; i < rangeList.size(); i++)
+	{
+		int64_t splitLPos = rangeList[i].l - 1;
+		if (op.cond == '>' && rangeList[i].l <= op.comp && rangeList[i].r > op.comp)
+		{
+			splitLPos = op.comp;
+		}
+		else if (op.cond == '<' && rangeList[i].l < op.comp && rangeList[i].r >= op.comp)
+		{
+			splitLPos = op.comp - 1;
+		}
+		if (splitLPos == rangeList[i].l - 1)
+		{
+			continue;
+		}
+		rangeList.push_back(Range{ splitLPos + 1, rangeList[i].r, rangeList[i].amountOfInput });
+		rangeList[i].r = splitLPos;
+	}
+}
+
+void y2026::Day11::ApplyRangeListForOp(const Operation& op)
+{
+	for (auto& range : rangeList)
+	{
+		range.l = op.Apply(range.l);
+		range.r = op.Apply(range.r);
+		if (range.r < range.l)
+		{
+			std::swap(range.l, range.r);
+		}
+	}
+}
+
+void y2026::Day11::SplitRangeListOverlap()
+{
+	for (int i = 0; i < rangeList.size(); i++)
+	{
+		for (int j = i + 1; j < rangeList.size(); j++)
+		{
+			if (rangeList[i].l > rangeList[j].r || rangeList[i].r < rangeList[j].l)
+			{
+				continue;
+			}
+
+			// overlap!
+			size_t leftIndex = i;
+			size_t rightIndex = j;
+			if (rangeList[rightIndex].l < rangeList[leftIndex].l)
+			{
+				std::swap(leftIndex, rightIndex);
+			}
+
+			if (rangeList[leftIndex].l != rangeList[rightIndex].l)
+			{
+				// split the first part.
+				rangeList.push_back(Range{ rangeList[leftIndex].l, rangeList[rightIndex].l - 1, rangeList[leftIndex].amountOfInput });
+				rangeList[leftIndex].l = rangeList[rightIndex].l;
+			}
+
+			if (rangeList[rightIndex].r == rangeList[leftIndex].r)
+			{
+				rangeList[leftIndex].amountOfInput += rangeList[rightIndex].amountOfInput;
+				std::swap(rangeList[rightIndex], rangeList.back());
+				rangeList.pop_back();
+				j = i;
+				continue;
+			}
+
+			if (rangeList[rightIndex].r < rangeList[leftIndex].r)
+			{
+				std::swap(rightIndex, leftIndex);
+			}
+
+			rangeList[leftIndex].amountOfInput += rangeList[rightIndex].amountOfInput;
+			rangeList[rightIndex].l = rangeList[leftIndex].r + 1;
+
+			j = i;
+		}
+	}
+}
+
+void y2026::Day11::TryMergeRangeList()
+{
+	for (int i = 0; i < rangeList.size(); i++)
+	{
+		for (int j = i + 1; j < rangeList.size(); j++)
+		{
+			if (rangeList[i].amountOfInput != rangeList[j].amountOfInput)
+			{
+				continue;
+			}
+			size_t leftIndex = i;
+			size_t rightIndex = j;
+			if (rangeList[rightIndex].l < rangeList[leftIndex].l)
+			{
+				std::swap(leftIndex, rightIndex);
+			}
+
+			if (rangeList[leftIndex].r + 1 != rangeList[rightIndex].l)
+			{
+				continue;
+			}
+
+			//merge
+			rangeList[leftIndex].r = rangeList[rightIndex].r;
+			std::swap(rangeList[rightIndex], rangeList.back());
+			rangeList.pop_back();
+			j = i;
+		}
+	}
+}
+
+int64_t y2026::Day11::GetRangeAmount(const int64_t& output)
+{
+	for (const auto& range : rangeList)
+	{
+		if (range.l <= output && range.r >= output)
+		{
+			return range.amountOfInput;
+		}
+	}
+	return 0;
+}
+
 int64_t y2026::Day11::Operation::Apply(const int64_t& acc) const
 {
 	const bool shouldApply = cond == 't' ||
@@ -89,54 +229,4 @@ int64_t y2026::Day11::Operation::Apply(const int64_t& acc) const
 	}
 
 	return out + val;
-}
-
-std::vector<int64_t> y2026::Day11::Operation::GetPossibleInputs(const std::vector<int64_t>& accList) const
-{
-	std::vector<int64_t> out;
-	out.reserve(accList.size() * 2);
-	for (const auto& acc: accList)
-	{
-		GetPossibleInputs(acc, out);
-	}
-	return out;
-}
-
-void y2026::Day11::Operation::GetPossibleInputs(const int64_t& accOut, std::vector<int64_t>& out) const
-{
-	int64_t accNoOp = accOut;
-	int64_t accWithOp;
-	if (type == 's')
-	{
-		// reverse of accOut = val - accWithOp.
-		accWithOp = val - accOut;
-	}
-	else if (type == 'a')
-	{
-		// reverse of accOut = accWithOp + val
-		accWithOp = accOut - val;
-	}
-
-	if (cond == 't')
-	{
-		out.push_back(accWithOp);
-		return;
-	}
-
-	if (cond == '>' && accWithOp > comp)
-	{
-		out.push_back(accWithOp);
-	}
-	if (cond == '>' && accNoOp <= comp)
-	{
-		out.push_back(accNoOp);
-	}
-	if (cond == '<' && accWithOp < comp)
-	{
-		out.push_back(accWithOp);
-	}
-	if (cond == '<' && accNoOp >= comp)
-	{
-		out.push_back(accNoOp);
-	}
 }

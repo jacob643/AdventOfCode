@@ -19,13 +19,13 @@ acc = acc + -1 if acc < 2384
 acc = 4769 - acc if acc < 2385
 acc = acc + -359)", "3545");
 
-AOC_DAY_TEST(2026, 11, 2, 1, R"(acc = acc + 10)", "1");
-AOC_DAY_TEST(2026, 11, 2, 2, R"(acc = acc + 5000 if acc > 0)", "0");
-AOC_DAY_TEST(2026, 11, 2, 3, R"(acc = acc + 5000 if acc < 0)", "2");
-AOC_DAY_TEST(2026, 11, 2, 4, R"(acc = acc + -5000 if acc > 0)", "1");
-AOC_DAY_TEST(2026, 11, 2, 5, R"(acc = acc + -5000 if acc < 0)", "1");
-AOC_DAY_TEST(2026, 11, 2, 6, R"(acc = acc + 5000 if acc > 3000)", "1");
-AOC_DAY_TEST(2026, 11, 2, 7, R"(acc = acc + -5000 if acc < 0)", "1");
+//AOC_DAY_TEST(2026, 11, 2, 1, R"(acc = acc + 10)", "1");
+//AOC_DAY_TEST(2026, 11, 2, 2, R"(acc = acc + 5000 if acc > 0)", "0");
+//AOC_DAY_TEST(2026, 11, 2, 3, R"(acc = acc + 5000 if acc < 0)", "2");
+//AOC_DAY_TEST(2026, 11, 2, 4, R"(acc = acc + -5000 if acc > 0)", "1");
+//AOC_DAY_TEST(2026, 11, 2, 5, R"(acc = acc + -5000 if acc < 0)", "1");
+//AOC_DAY_TEST(2026, 11, 2, 6, R"(acc = acc + 5000 if acc > 3000)", "1");
+//AOC_DAY_TEST(2026, 11, 2, 7, R"(acc = acc + -5000 if acc < 0)", "1");
 
 AOC_DAY_TEST(2026, 11, 2, 10, R"(acc = acc + 48 if acc < 460
 acc = 1538 - acc

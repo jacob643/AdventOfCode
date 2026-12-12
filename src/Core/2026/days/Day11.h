@@ -26,16 +26,29 @@ namespace y2026
 			char type{ 'a' };
 
 			int64_t Apply(const int64_t& acc) const;
-			std::vector<int64_t> GetPossibleInputs(const std::vector<int64_t>& accList) const;
 		protected:
-			void GetPossibleInputs(const int64_t& accOut, std::vector<int64_t>& out) const;
+		};
+
+		struct Range
+		{
+			int64_t l{ 0 }; // inclusive
+			int64_t r{ 0 }; // inclusive
+			int64_t amountOfInput{ 0 };
 		};
 
 		std::vector<Operation> opList{};
-
+		std::vector<Range> rangeList{ Range{INT64_MIN/4, INT64_MAX/4, 1} };
 	protected:
 		virtual std::string ExecutePart1(std::istream& data) override;
 		virtual std::string ExecutePart2(std::istream& data) override;
 		void Parse(std::istream& data);
+		void ComputeRangeListForAllOps();
+		void ComputeRangeListForOp(const Operation& op);
+		void SplitRangeListForOp(const Operation& op);
+		void ApplyRangeListForOp(const Operation& op);
+		void SplitRangeListOverlap();
+		void TryMergeRangeList(); // merge end-to-ends
+
+		int64_t GetRangeAmount(const int64_t& output);
 	};
 }
